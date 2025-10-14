@@ -4,6 +4,7 @@
   "description": "A lightweight, native-powered React Native library for loading, caching, and rendering SVG images on both Android and iOS — without relying on WebView or JS-based parsing.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
+  "private": true,
   "exports": {
     ".": {
       "source": "./src/index.tsx",

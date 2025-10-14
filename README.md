@@ -1,4 +1,4 @@
-# react-native-svg-url
+# react-native-svg-render
 
 A lightweight, native-powered React Native library for loading, caching, and rendering SVG images on both Android and iOS — without relying on WebView or JS-based parsing.
 
