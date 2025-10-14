@@ -1,6 +1,5 @@
 package com.svgurl
 
-import android.graphics.Color
 import com.facebook.react.module.annotations.ReactModule
 import com.facebook.react.uimanager.SimpleViewManager
 import com.facebook.react.uimanager.ThemedReactContext
@@ -12,27 +11,31 @@ import com.facebook.react.viewmanagers.SvgUrlViewManagerDelegate
 @ReactModule(name = SvgUrlViewManager.NAME)
 class SvgUrlViewManager : SimpleViewManager<SvgUrlView>(),
   SvgUrlViewManagerInterface<SvgUrlView> {
-  private val mDelegate: ViewManagerDelegate<SvgUrlView>
 
-  init {
-    mDelegate = SvgUrlViewManagerDelegate(this)
+  private val delegate: ViewManagerDelegate<SvgUrlView> = SvgUrlViewManagerDelegate(this)
+
+  override fun getDelegate(): ViewManagerDelegate<SvgUrlView> = delegate
+
+  override fun getName() = NAME
+
+  override fun createViewInstance(reactContext: ThemedReactContext): SvgUrlView {
+    return SvgUrlView(reactContext)
   }
 
-  override fun getDelegate(): ViewManagerDelegate<SvgUrlView>? {
-    return mDelegate
+  // === React Props ===
+  @ReactProp(name = "uri")
+  override fun setUri(view: SvgUrlView, uri: String?) {
+    uri?.let { view.setUri(it) }
   }
 
-  override fun getName(): String {
-    return NAME
+  @ReactProp(name = "width")
+  override fun setWidth(view: SvgUrlView, width: Int) {
+    view.setWidthProp(width)
   }
 
-  public override fun createViewInstance(context: ThemedReactContext): SvgUrlView {
-    return SvgUrlView(context)
-  }
-
-  @ReactProp(name = "color")
-  override fun setColor(view: SvgUrlView?, color: String?) {
-    view?.setBackgroundColor(Color.parseColor(color))
+  @ReactProp(name = "height")
+  override fun setHeight(view: SvgUrlView, height: Int) {
+    view.setHeightProp(height)
   }
 
   companion object {

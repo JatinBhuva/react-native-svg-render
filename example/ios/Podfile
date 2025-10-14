@@ -11,7 +11,7 @@ platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
 linkage = ENV['USE_FRAMEWORKS']
-if linkage != nil
+if linkage
   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
   use_frameworks! :linkage => linkage.to_sym
 end
@@ -25,13 +25,34 @@ target 'SvgUrlExample' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
+  # ✅ SVGKit (direct from GitHub - latest stable)
+  pod 'SVGKit', :git => 'https://github.com/SVGKit/SVGKit.git', :branch => '3.x'
+ pod 'CocoaLumberjack/Swift', '~> 3.8.0'
   post_install do |installer|
     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
       config[:reactNativePath],
-      :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
+      :mac_catalyst_enabled => false
     )
+
+    # ✅ FIX: Prevent SVGKit from picking up Reanimated C++ headers
+    installer.pods_project.targets.each do |target|
+      if target.name == 'SVGKit'
+        target.build_configurations.each do |config|
+          config.build_settings['USE_HEADERMAP'] = 'NO'
+          config.build_settings['ALWAYS_SEARCH_USER_PATHS'] = 'NO'
+          config.build_settings['HEADER_SEARCH_PATHS'] = [
+            '$(inherited)',
+            '${PODS_ROOT}/Headers/Public/SVGKit',
+            '${PODS_ROOT}/SVGKit/Source',
+            '${PODS_ROOT}/SVGKit/Source/DOM classes',
+            '${PODS_ROOT}/SVGKit/Source/Parsers',
+            '${PODS_ROOT}/SVGKit/Source/Exporters'
+          ]
+          config.build_settings['EXCLUDED_SOURCE_FILE_NAMES'] = '*/reanimated/**'
+        end
+      end
+    end
   end
 end
