@@ -4,23 +4,26 @@ A lightweight, native-powered React Native library for loading, caching, and ren
 
 ## Installation
 
-
 ```sh
-npm install react-native-svg-url
+npm install react-native-svg-render
 ```
-
-
+OR
+```sh
+yarn add react-native-svg-render
+```
 ## Usage
 
-
 ```js
-import { SvgUrlView } from "react-native-svg-url";
+import { SvgUrlView } from 'react-native-svg-render';
 
 // ...
 
-<SvgUrlView color="tomato" />
+<SvgUrlView
+  url={'https://example/aa.svg'}
+  width={30}
+  height={30}
+/>;
 ```
-
 
 ## Contributing
 
@@ -33,5 +36,3 @@ import { SvgUrlView } from "react-native-svg-url";
 MIT
 
 ---
-
-Made with [create-react-native-library](https://github.com/callstack/react-native-builder-bob)
