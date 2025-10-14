@@ -1,6 +1,6 @@
 {
   "name": "react-native-svg-render",
-  "version": "0.0.1",
+  "version": "0.0.3",
   "description": "A lightweight, native-powered React Native library for loading, caching, and rendering SVG images on both Android and iOS — without relying on WebView or JS-based parsing.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
