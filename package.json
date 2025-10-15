@@ -1,10 +1,9 @@
 {
   "name": "react-native-svg-render",
-  "version": "0.0.3",
+  "version": "0.0.5",
   "description": "A lightweight, native-powered React Native library for loading, caching, and rendering SVG images on both Android and iOS — without relying on WebView or JS-based parsing.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
-  "private": true,
   "exports": {
     ".": {
       "source": "./src/index.tsx",
@@ -38,13 +37,19 @@
     "typecheck": "tsc",
     "lint": "eslint \"**/*.{js,ts,tsx}\"",
     "clean": "del-cli android/build example/android/build example/android/app/build example/ios/build lib",
-    "prepare": "bob build",
-    "release": "release-it --only-version"
+    "prepare": "bob build"
   },
   "keywords": [
     "react-native",
+    "react-native-svg",
+    "svg",
     "ios",
-    "android"
+    "android",
+    "image",
+    "svg-image",
+    "svg-url",
+    "react-native-svg-render",
+    "svg-render"
   ],
   "repository": {
     "type": "git",
@@ -57,7 +62,8 @@
   },
   "homepage": "https://github.com/JatinBhuva/react-native-svg-url.git#readme",
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/"
+    "registry": "https://registry.npmjs.org/",
+    "access": "restricted"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^19.8.1",
@@ -81,7 +87,6 @@
     "react": "19.1.0",
     "react-native": "0.81.1",
     "react-native-builder-bob": "^0.40.13",
-    "release-it": "^19.0.5",
     "turbo": "^2.5.6",
     "typescript": "^5.9.2"
   },
