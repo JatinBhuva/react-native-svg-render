@@ -53,17 +53,16 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JatinBhuva/react-native-svg-url.git.git"
+    "url": "git+https://github.com/JatinBhuva/react-native-svg-url.git"
   },
   "author": "Jatin Bhuva <jatinhbhuva@gmail.com> (https://www.linkedin.com/in/jatin-bhuva)",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/JatinBhuva/react-native-svg-url.git/issues"
+    "url": "https://github.com/JatinBhuva/react-native-svg-url/issues"
   },
-  "homepage": "https://github.com/JatinBhuva/react-native-svg-url.git#readme",
+  "homepage": "https://github.com/JatinBhuva/react-native-svg-url#readme",
   "publishConfig": {
-    "registry": "https://registry.npmjs.org/",
-    "access": "restricted"
+    "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^19.8.1",

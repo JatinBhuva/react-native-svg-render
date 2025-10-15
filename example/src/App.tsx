@@ -1,16 +1,19 @@
-import { View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 import { SvgUrlView } from 'react-native-svg-render';
 
 export default function App() {
+  const data = [
+    'https://dev.w3.org/SVG/tools/svgweb/samples/svg-files/accessible.svg',
+    'https://dev.w3.org/SVG/tools/svgweb/samples/svg-files/anim1.svg',
+    'https://dev.w3.org/SVG/tools/svgweb/samples/svg-files/car.svg',
+    'https://dev.w3.org/SVG/tools/svgweb/samples/svg-files/git.svg',
+    'https://dev.w3.org/SVG/tools/svgweb/samples/svg-files/AJ_Digital_Camera.svg',
+   ];
   return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <SvgUrlView
-        url="https://5326-ee6c-49d2-b4ca-6da636850517Astra-Zeneca-Logo-H-25.svg"
-        width={300}
-        height={300}
-        showSkeleton={true}
-        failedPlaceholder={'https://iili.io/KemzalR.md.jpg'}
-      />
-    </View>
+    <ScrollView>
+      {data.map((url, index) => (
+        <SvgUrlView key={index} url={url} width={200} height={200} />
+      ))}
+    </ScrollView>
   );
 }

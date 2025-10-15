@@ -23,8 +23,8 @@ class SvgUrlView(context: Context) : AppCompatImageView(context) {
       return dir
     }
 
-    private fun getCacheFile(context: Context, uri: String): File {
-      val hash = uri.md5()
+    private fun getCacheFile(context: Context, url: String): File {
+      val hash = url.md5()
       return File(getCacheDir(context), "$hash.svg")
     }
 
@@ -36,12 +36,12 @@ class SvgUrlView(context: Context) : AppCompatImageView(context) {
 
   private var currentJob: Job? = null
 
-  fun setUri(uri: String) {
+  fun setUrl(url: String) {
     currentJob?.cancel()
     currentJob = CoroutineScope(Dispatchers.IO).launch {
       try {
         // Memory cache first
-        memoryCache.get(uri)?.let { cached ->
+        memoryCache.get(url)?.let { cached ->
           withContext(Dispatchers.Main) {
             setLayerType(LAYER_TYPE_SOFTWARE, null)
             scaleType = ScaleType.FIT_CENTER
@@ -50,18 +50,18 @@ class SvgUrlView(context: Context) : AppCompatImageView(context) {
           return@launch
         }
 
-        val cacheFile = getCacheFile(context, uri)
+        val cacheFile = getCacheFile(context, url)
         val inputStream = if (cacheFile.exists()) {
           cacheFile.inputStream()
         } else {
-          val bytes = URL(uri).openStream().readBytes()
+          val bytes = URL(url).openStream().readBytes()
           FileOutputStream(cacheFile).use { it.write(bytes) }
           cacheFile.inputStream()
         }
 
         val svg = SVG.getFromInputStream(inputStream)
         val drawable = PictureDrawable(svg.renderToPicture())
-        memoryCache.put(uri, drawable)
+        memoryCache.put(url, drawable)
 
         withContext(Dispatchers.Main) {
           setLayerType(LAYER_TYPE_SOFTWARE, null)
@@ -90,4 +90,8 @@ class SvgUrlView(context: Context) : AppCompatImageView(context) {
     super.onDetachedFromWindow()
     currentJob?.cancel()
   }
+
+  public fun setShowSkeleton(show: Boolean) {  }
+public fun setPlaceholder(uri: String?) {  }
+public fun setFailedPlaceholder(uri: String?) {  }
 }
