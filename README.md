@@ -148,15 +148,16 @@ end
 
 ## Props
 
-| Prop                | Type        | Description                                       | Default            |
-| ------------------- | ----------- | ------------------------------------------------- | ------------------ |
-| `url`               | `string`    | The remote URL or local path of the SVG to load   | **required**       |
-| `width`             | `number`    | Width of the rendered SVG                         | `undefined` (auto) |
-| `height`            | `number`    | Height of the rendered SVG                        | `undefined` (auto) |
-| `showSkeleton`      | `boolean`   | Whether to show skeleton shimmer while loading    | `true`             |
-| `placeholder`       | `string`    | Local/remote placeholder to show while loading    | `undefined`        |
-| `failedPlaceholder` | `string`    | Local/remote placeholder if the SVG fails to load | `undefined`        |
-| `style`             | `ViewStyle` | Custom container styles                           | `undefined`        |
+| Prop                | Type        | Description                                 | Default      | Platform Support                       |
+| ------------------- | ----------- | ------------------------------------------- | ------------ | -------------------------------------- |
+| `url`               | `string`    | Remote URL or local path of the SVG to load | **required** | iOS + Android                          |
+| `width`             | `number`    | Width of the rendered SVG                   | `undefined`  | iOS + Android                          |
+| `height`            | `number`    | Height of the rendered SVG                  | `undefined`  | iOS + Android                          |
+| `style`             | `ViewStyle` | Custom container styles                     | `undefined`  | iOS + Android                          |
+| `showSkeleton`      | `boolean`   | Show skeleton shimmer while loading         | `true`       | iOS only (Android support coming soon) |
+| `placeholder`       | `string`    | Local/remote placeholder while loading      | `undefined`  | iOS only (Android support coming soon) |
+| `failedPlaceholder` | `string`    | Local/remote placeholder if the SVG fails   | `undefined`  | iOS only (Android support coming soon) |
+
           
 
 ## Contributing
