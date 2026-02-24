@@ -111,8 +111,9 @@ target 'AFService' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  pod 'SVGKit'
-  pod 'CocoaLumberjack/Swift', '~> 3.8.0'
+  pod 'SVGKit', '3.0.0'
+  pod 'CocoaLumberjack/Swift', '3.8.0'
+
   post_install do |installer|
     # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
