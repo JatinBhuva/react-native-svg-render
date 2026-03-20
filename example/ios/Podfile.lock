@@ -1,9 +1,9 @@
 PODS:
   - boost (1.84.0)
-  - CocoaLumberjack (3.8.5):
-    - CocoaLumberjack/Core (= 3.8.5)
-  - CocoaLumberjack/Core (3.8.5)
-  - CocoaLumberjack/Swift (3.8.5):
+  - CocoaLumberjack (3.8.0):
+    - CocoaLumberjack/Core (= 3.8.0)
+  - CocoaLumberjack/Core (3.8.0)
+  - CocoaLumberjack/Swift (3.8.0):
     - CocoaLumberjack/Core
   - DoubleConversion (1.1.6)
   - fast_float (8.0.0)
@@ -2346,10 +2346,11 @@ PODS:
     - React-utils (= 0.81.1)
     - SocketRocket
   - SocketRocket (0.7.1)
-  - SVGKit (3.1.1):
+  - SVGKit (3.0.0):
     - CocoaLumberjack (~> 3.0)
-  - SvgUrl (0.1.0):
+  - SvgUrl (0.0.6):
     - boost
+    - CocoaLumberjack (~> 3.7)
     - DoubleConversion
     - fast_float
     - fmt
@@ -2375,12 +2376,13 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - SocketRocket
+    - SVGKit
     - Yoga
   - Yoga (0.0.0)
 
 DEPENDENCIES:
   - boost (from `../node_modules/react-native/third-party-podspecs/boost.podspec`)
-  - CocoaLumberjack/Swift (~> 3.8.0)
+  - CocoaLumberjack/Swift (= 3.8.0)
   - DoubleConversion (from `../node_modules/react-native/third-party-podspecs/DoubleConversion.podspec`)
   - fast_float (from `../node_modules/react-native/third-party-podspecs/fast_float.podspec`)
   - FBLazyVector (from `../node_modules/react-native/Libraries/FBLazyVector`)
@@ -2453,7 +2455,7 @@ DEPENDENCIES:
   - ReactCodegen (from `build/generated/ios`)
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
   - SocketRocket (~> 0.7.1)
-  - SVGKit (from `https://github.com/SVGKit/SVGKit.git`, branch `3.x`)
+  - SVGKit (= 3.0.0)
   - SvgUrl (from `../..`)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
@@ -2461,6 +2463,7 @@ SPEC REPOS:
   trunk:
     - CocoaLumberjack
     - SocketRocket
+    - SVGKit
 
 EXTERNAL SOURCES:
   boost:
@@ -2606,22 +2609,14 @@ EXTERNAL SOURCES:
     :path: build/generated/ios
   ReactCommon:
     :path: "../node_modules/react-native/ReactCommon"
-  SVGKit:
-    :branch: 3.x
-    :git: https://github.com/SVGKit/SVGKit.git
   SvgUrl:
     :path: "../.."
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
-CHECKOUT OPTIONS:
-  SVGKit:
-    :commit: 771fd1e9d8b33bc8f5c74ca7d4868131944cb6b8
-    :git: https://github.com/SVGKit/SVGKit.git
-
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
-  CocoaLumberjack: 6a459bc897d6d80bd1b8c78482ec7ad05dffc3f0
+  CocoaLumberjack: 78abfb691154e2a9df8ded4350d504ee19d90732
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: b32c788ed9c6a8c584d114d0047beda9664e7cc6
   FBLazyVector: b8f1312d48447cca7b4abc21ed155db14742bd03
@@ -2693,10 +2688,10 @@ SPEC CHECKSUMS:
   ReactCodegen: 3baedb0c33f963250c866151b825a3c5194b12f1
   ReactCommon: e897f9a1b4afab370cfefaaf5fb3c80371bc3937
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  SVGKit: 3f02ad9c8227831e508e2e37ecc4005d2f0496a5
-  SvgUrl: 913398c307a4765e0ee71b2dbd2f79ac75604739
+  SVGKit: 1ad7513f8c74d9652f94ed64ddecda1a23864dea
+  SvgUrl: e319f02c0737fed142405857eaacf066146c7b2e
   Yoga: 11c9686a21e2cd82a094a723649d9f4507200fb0
 
-PODFILE CHECKSUM: edefacbb44cd32855b3ff0347df3b55ca9ad9021
+PODFILE CHECKSUM: 5d02f4fbed71ff19ba7fcac266c4c8c2325a986d
 
-COCOAPODS: 1.16.2
+COCOAPODS: 1.15.2
