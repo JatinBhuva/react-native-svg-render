@@ -2,7 +2,8 @@
   "compilerOptions": {
     "rootDir": ".",
     "paths": {
-      "react-native-svg-url": ["./src/index"]
+      "react-native-svg-url": ["./src/index"],
+      "react-native-svg-render": ["./src/index"]
     },
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,

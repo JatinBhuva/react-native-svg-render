@@ -11,6 +11,7 @@ OR
 ```sh
 yarn add react-native-svg-render
 ```
+
 ## Usage
 
 ```js
@@ -22,6 +23,8 @@ import { SvgUrlView } from 'react-native-svg-render';
   height={30}
 />;
 ```
+
+`SvgUrlView` renders remote SVGs asynchronously on both platforms while keeping a native cache and offering built-in placeholders and skeleton shimmers. Android now mirrors the iOS UX by supporting `showSkeleton`, `placeholder`, and `failedPlaceholder` props (with local or remote assets), and both platforms keep their loaders off the main thread.
 
 iOS Setup
 
@@ -64,6 +67,8 @@ pod install
 ```
 
 Rebuild your project in Xcode.
+
+**iOS quirks.** The loader now strips the `clip-path` definition that SVGKit mishandles (such as the JSMO logo used in the example) before parsing, so clipped artboards render correctly on iOS without extra workarounds.
 
 
 ##  Example podfile:
@@ -147,6 +152,11 @@ target 'AFService' do
 end
 ```
 
+## Android updates
+
+- `SvgUrlView` now honours `showSkeleton`, `placeholder`, and `failedPlaceholder` on Android with remote/local assets, matching iOS.
+- Networking, decoding, and caching stay off the UI thread thanks to Kotlin coroutines, so Android mirrors the iOS experience.
+
 ## Props
 
 | Prop                | Type        | Description                                 | Default      | Platform Support                       |
@@ -155,9 +165,9 @@ end
 | `width`             | `number`    | Width of the rendered SVG                   | `undefined`  | iOS + Android                          |
 | `height`            | `number`    | Height of the rendered SVG                  | `undefined`  | iOS + Android                          |
 | `style`             | `ViewStyle` | Custom container styles                     | `undefined`  | iOS + Android                          |
-| `showSkeleton`      | `boolean`   | Show skeleton shimmer while loading         | `true`       | iOS only (Android support coming soon) |
-| `placeholder`       | `string`    | Local/remote placeholder while loading      | `undefined`  | iOS only (Android support coming soon) |
-| `failedPlaceholder` | `string`    | Local/remote placeholder if the SVG fails   | `undefined`  | iOS only (Android support coming soon) |
+| `showSkeleton`      | `boolean`   | Show skeleton shimmer while loading         | `true`       | iOS + Android                          |
+| `placeholder`       | `string`    | Local/remote placeholder while loading      | `undefined`  | iOS + Android                          |
+| `failedPlaceholder` | `string`    | Local/remote placeholder if the SVG fails   | `undefined`  | iOS + Android                          |
 
           
 

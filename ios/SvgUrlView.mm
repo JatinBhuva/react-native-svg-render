@@ -13,6 +13,26 @@ using namespace facebook::react;
 @interface SvgUrlView () <RCTSvgUrlViewViewProtocol>
 @end
 
+static NSData *sanitizeSVGData(NSData *data) {
+    if (!data) {
+        return data;
+    }
+    NSString *svgString = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (!svgString) {
+        return data;
+    }
+
+    NSError *error = nil;
+    NSRegularExpression *clipPathRegex = [NSRegularExpression regularExpressionWithPattern:@"<clipPath\\s+id=\"clip-path\">[\\s\\S]*?</clipPath>" options:NSRegularExpressionCaseInsensitive error:&error];
+    if (clipPathRegex && !error) {
+        svgString = [clipPathRegex stringByReplacingMatchesInString:svgString options:0 range:NSMakeRange(0, svgString.length) withTemplate:@""];
+    }
+    svgString = [svgString stringByReplacingOccurrencesOfString:@" clip-path=\"url(#clip-path)\"" withString:@""];
+
+    NSData *cleanData = [svgString dataUsingEncoding:NSUTF8StringEncoding];
+    return cleanData ?: data;
+}
+
 @implementation SvgUrlView {
     SVGKFastImageView *_svgView;
     UIView *_skeletonView;
@@ -189,7 +209,8 @@ using namespace facebook::react;
         NSData *data = [NSData dataWithContentsOfURL:urlObj];
         SVGKImage *svgImage = nil;
         if (data) {
-            svgImage = [SVGKImage imageWithData:data];
+            NSData *cleanData = sanitizeSVGData(data);
+            svgImage = [SVGKImage imageWithData:cleanData];
         }
 
         dispatch_async(dispatch_get_main_queue(), ^{
