@@ -1,42 +1,66 @@
-# react-native-svg-render
+# 🚀 react-native-svg-render
 
-A lightweight, native-powered React Native library for loading, caching, and rendering SVG images on both Android and iOS — without relying on WebView or JS-based parsing.
+> ⚡ A lightweight, native-powered React Native library for loading, caching, and rendering SVG images — without WebView or JS-based parsing.
 
-## Installation
+---
+
+## ✨ Features
+
+* 🚀 Native rendering (no WebView)
+* ⚡ Fast & efficient SVG loading
+* 💾 Built-in caching support
+* 📱 Cross-platform (iOS & Android)
+* 🎨 Optional skeleton & placeholders
+* 🔧 Easy to integrate
+
+---
+
+## 📦 Installation
 
 ```sh
 npm install react-native-svg-render
 ```
-OR
+
+or
+
 ```sh
 yarn add react-native-svg-render
 ```
-## Usage
+
+---
+
+## 🚀 Usage
 
 ```js
 import { SvgUrlView } from 'react-native-svg-render';
 
 <SvgUrlView
-  url={'https://example/aa.svg'}
+  url="https://example.com/icon.svg"
   width={30}
   height={30}
 />;
 ```
 
-iOS Setup
+---
 
-To use react-native-svg-render on iOS, follow these steps:
+## 🍏 iOS Setup
 
-Install dependencies
-Open your ios/Podfile and add:
-```
+### 1. Install required pods
+
+Add the following to your `ios/Podfile`:
+
+```ruby
 pod 'SVGKit', '3.0.0'
 pod 'CocoaLumberjack/Swift', '3.8.0'
 ```
 
-Configure SVGKit headers
-At the bottom of your Podfile, add:
-```
+---
+
+### 2. Configure SVGKit headers
+
+Add this at the bottom of your Podfile:
+
+```ruby
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     if target.name == 'SVGKit'
@@ -57,119 +81,69 @@ post_install do |installer|
 end
 ```
 
-Install pods
-```
+---
+
+### 3. Install pods
+
+```sh
 cd ios
 pod install
 ```
 
-Rebuild your project in Xcode.
+Then rebuild your project in Xcode.
 
+---
 
-##  Example podfile:
+## 📱 Props
 
-```
-# Resolve react_native_pods.rb with node to allow for hoisting
-require Pod::Executable.execute_command('node', ['-p',
-  'require.resolve(
-    "react-native/scripts/react_native_pods.rb",
-    {paths: [process.argv[1]]},
-  )', __dir__]).strip
+| Prop                | Type        | Description                  | Default      | Platform      |
+| ------------------- | ----------- | ---------------------------- | ------------ | ------------- |
+| `url`               | `string`    | Remote URL or local SVG path | **required** | iOS + Android |
+| `width`             | `number`    | Width of SVG                 | —            | iOS + Android |
+| `height`            | `number`    | Height of SVG                | —            | iOS + Android |
+| `style`             | `ViewStyle` | Container styling            | —            | iOS + Android |
+| `showSkeleton`      | `boolean`   | Show loading skeleton        | `true`       | iOS only      |
+| `placeholder`       | `string`    | Placeholder while loading    | —            | iOS only      |
+| `failedPlaceholder` | `string`    | Placeholder on failure       | —            | iOS only      |
 
-platform :ios, min_ios_version_supported
-prepare_react_native_project!
-$RNFirebaseAsStaticFramework = true
+---
 
-linkage = ENV['USE_FRAMEWORKS']
-if linkage != nil
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
-  use_frameworks! :linkage => linkage.to_sym
-end
+## 📌 Notes
 
-# use_modular_headers!
+* Android skeleton & placeholder support is coming soon 🚧
+* Designed for performance-critical rendering scenarios
 
-target 'AFService' do
-  
-  inherit! :complete
-  config = use_native_modules!
+---
 
-  pod 'Firebase', :modular_headers => true
-  pod 'FirebaseCore', :modular_headers => true
-  pod 'FirebaseCoreExtension', :modular_headers => true
-  pod 'FirebaseInstallations', :modular_headers => true
-  pod 'GoogleDataTransport', :modular_headers => true
-  pod 'GoogleUtilities', :modular_headers => true
-  pod 'nanopb', :modular_headers => true
+## 🤝 Contributing
 
-  pod 'react-native-version-check', :path => '../node_modules/react-native-version-check'
-  pod 'glog', :podspec => '../node_modules/react-native/third-party-podspecs/glog.podspec', :modular_headers => false
+We welcome contributions!
 
+* 📌 [Development Workflow](CONTRIBUTING.md#development-workflow)
+* 🚀 [Submit a PR](CONTRIBUTING.md#sending-a-pull-request)
+* ❤️ [Code of Conduct](CODE_OF_CONDUCT.md)
 
-  use_react_native!(
-    :path => config[:reactNativePath],
-    # An absolute path to your application root.
-    :app_path => "#{Pod::Config.instance.installation_root}/.."
-  )
+---
 
-  pod 'SVGKit', '3.0.0'
-  pod 'CocoaLumberjack/Swift', '3.8.0'
-
-  post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
-    react_native_post_install(
-      installer,
-      config[:reactNativePath],
-      :mac_catalyst_enabled => false,
-      # :ccache_enabled => true
-    )
-    installer.pods_project.build_configurations.each do |config|
-      config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"
-    end
-
-    installer.pods_project.targets.each do |target|
-      if target.name == 'SVGKit'
-        target.build_configurations.each do |config|
-          config.build_settings['USE_HEADERMAP'] = 'NO'
-          config.build_settings['ALWAYS_SEARCH_USER_PATHS'] = 'NO'
-          config.build_settings['HEADER_SEARCH_PATHS'] = [
-            '$(inherited)',
-            '${PODS_ROOT}/Headers/Public/SVGKit',
-            '${PODS_ROOT}/SVGKit/Source',
-            '${PODS_ROOT}/SVGKit/Source/DOM classes',
-            '${PODS_ROOT}/SVGKit/Source/Parsers',
-            '${PODS_ROOT}/SVGKit/Source/Exporters'
-          ]
-          config.build_settings['EXCLUDED_SOURCE_FILE_NAMES'] = '*/reanimated/**'
-        end
-      end
-    end
-  end
-end
-```
-
-## Props
-
-| Prop                | Type        | Description                                 | Default      | Platform Support                       |
-| ------------------- | ----------- | ------------------------------------------- | ------------ | -------------------------------------- |
-| `url`               | `string`    | Remote URL or local path of the SVG to load | **required** | iOS + Android                          |
-| `width`             | `number`    | Width of the rendered SVG                   | `undefined`  | iOS + Android                          |
-| `height`            | `number`    | Height of the rendered SVG                  | `undefined`  | iOS + Android                          |
-| `style`             | `ViewStyle` | Custom container styles                     | `undefined`  | iOS + Android                          |
-| `showSkeleton`      | `boolean`   | Show skeleton shimmer while loading         | `true`       | iOS only (Android support coming soon) |
-| `placeholder`       | `string`    | Local/remote placeholder while loading      | `undefined`  | iOS only (Android support coming soon) |
-| `failedPlaceholder` | `string`    | Local/remote placeholder if the SVG fails   | `undefined`  | iOS only (Android support coming soon) |
-
-          
-
-## Contributing
-
-- [Development workflow](CONTRIBUTING.md#development-workflow)
-- [Sending a pull request](CONTRIBUTING.md#sending-a-pull-request)
-- [Code of conduct](CODE_OF_CONDUCT.md)
-
-
-## License
+## 📄 License
 
 MIT
 
 ---
+
+## 💡 Why this library?
+
+Most React Native SVG solutions rely on:
+
+* ❌ WebView
+* ❌ JS parsing (slow for large SVGs)
+
+This library solves that by:
+
+* ✅ Using native rendering
+* ✅ Improving performance
+* ✅ Reducing memory overhead
+
+---
+
+⭐ If you find this useful, consider giving it a star!
